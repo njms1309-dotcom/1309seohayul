@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>손흥민 카드 뽑기</title>
+
+<style>
+
+body{
+background:#081327;
+color:white;
+font-family:arial;
+text-align:center;
+}
+
+h1{
+color:gold;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+background:gold;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#card{
+margin-top:30px;
+}
+
+img{
+
+width:350px;
+
+border-radius:20px;
+
+box-shadow:0 0 30px gold;
+
+animation:show .8s;
+
+}
+
+
+@keyframes show{
+
+from{
+opacity:0;
+transform:scale(.5);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<h1>⚽ 손흥민 카드 뽑기</h1>
+
+<h2 id="money">SHM : 50000</h2>
+
+
+<button onclick="draw()">
+팩 열기 (5000 SHM)
+</button>
+
+
+<div id="card"></div>
+
+
+
+<script>
+
+
+let money=50000;
+
+
+function draw(){
+
+
+if(money<5000){
+
+alert("돈 부족");
+
+return;
+
+}
+
+
+money-=5000;
+
+
+
+document.getElementById("money").innerHTML=
+"SHM : "+money;
+
+
+
+let r=Math.random();
+
+
+
+let img;
+
+
+
+if(r<0.85){
+
+img="son94.png";
+
+}
+else{
+
+img="son95.png";
+
+}
+
+
+
+
+document.getElementById("card").innerHTML=`
+
+<img src="${img}">
+
+`;
+
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+
+</html>
